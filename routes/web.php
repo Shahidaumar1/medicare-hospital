@@ -35,3 +35,8 @@ Route::middleware(['auth', 'doctor'])->prefix('doctor')->name('doctor.')->group(
 Route::middleware(['auth', 'patient'])->prefix('patient')->name('patient.')->group(function () {
     Route::get('/dashboard', [PatientDashboard::class, 'index'])->name('dashboard');
 });
+// Public pages
+Route::get('/', function () { return view('frontend.home'); })->name('home');
+Route::get('/about', function () { return view('frontend.about'); })->name('about');
+Route::get('/doctors', function () { return view('frontend.doctors'); })->name('doctors');
+Route::get('/contact', function () { return view('frontend.contact'); })->name('contact');
