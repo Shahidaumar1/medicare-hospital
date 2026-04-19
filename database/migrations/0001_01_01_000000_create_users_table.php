@@ -6,20 +6,25 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('phone')->nullable()->after('email');
-            $table->enum('role', ['admin', 'doctor', 'patient'])->default('patient')->after('phone');
-            $table->string('profile_photo')->nullable()->after('role');
-            $table->boolean('is_active')->default(true)->after('profile_photo');
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('phone')->nullable();
+            $table->enum('role', ['admin', 'doctor', 'patient'])->default('patient');
+            $table->string('profile_photo')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
         });
     }
 
-    public function down()
+    public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['phone', 'role', 'profile_photo', 'is_active']);
-        });
+        Schema::dropIfExists('users');
     }
 };
